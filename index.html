@@ -789,7 +789,7 @@
                 <div class="profile-meta">
                   <strong id="profileDisplayName">Username</strong>
                   <small id="profileEmail"></small>
-                  <small id="profileStats">0 saved alarms • Theme: berry</small>
+                  <small id="profileStats">0 saved alarms Â• Theme: berry</small>
                   <span class="provider-tag" id="profileProviderBadge">Local Account</span>
                 </div>
               </div>
@@ -1188,7 +1188,7 @@
       alarmList.innerHTML = alarms.map((al, index) => `
         <div class="list-item">
           <div>
-            <strong>${al.time}</strong> — <span>${escapeHtml(al.label || 'Alarm')}</span>
+            <strong>${al.time}</strong> Â— <span>${escapeHtml(al.label || 'Alarm')}</span>
           </div>
           <button class="action-btn" onclick="deleteAlarm(${index})" type="button">Delete</button>
         </div>
@@ -1372,7 +1372,7 @@
         document.getElementById('profileEmail').textContent = p.email || '';
         document.getElementById('profileProviderBadge').textContent = p.provider || 'Local Account';
         document.getElementById('profileStats').textContent =
-          `${alarms.length} saved alarm${alarms.length === 1 ? '' : 's'} • Theme: ${currentTheme}`;
+          `${alarms.length} saved alarm${alarms.length === 1 ? '' : 's'} Â• Theme: ${currentTheme}`;
       } else {
         headerAvatar.textContent = 'G';
         headerUsername.textContent = 'Guest';
@@ -1395,7 +1395,7 @@
               <div>
                 <strong>${escapeHtml(p.displayName)}</strong>
                 <small style="color: var(--text-muted); margin-left: 0.35rem;">
-                  • ${escapeHtml(badge)} ${isCurrent ? '(Active)' : hasPin ? '• PIN' : ''}
+                  Â• ${escapeHtml(badge)} ${isCurrent ? '(Active)' : hasPin ? 'Â• PIN' : ''}
                 </small>
               </div>
               <div style="display:flex; gap:0.4rem;">
