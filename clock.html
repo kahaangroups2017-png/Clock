@@ -1,0 +1,1574 @@
+# All-in-One Glassmorphism Time Suite
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All-in-One Glassmorphism Time Suite</title>
+  <style>
+    :root {
+      --bg-grad-1: #08001f;
+      --bg-grad-2: #30197d;
+      --shape-1: #f41b75;
+      --shape-2: #419aff;
+      --glass-bg: rgba(235, 0, 255, 0.11);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --accent: #38bdf8;
+      --accent-2: #f41b75;
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.72);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(45deg, var(--bg-grad-1), var(--bg-grad-2));
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem 1rem;
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+    }
+
+    .dashboard-wrapper {
+      width: 100%;
+      max-width: 860px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Ambient Floating Shapes Behind Glass */
+    .bg-shape-square {
+      width: 220px;
+      height: 220px;
+      background: var(--shape-1);
+      border-radius: 14px;
+      position: fixed;
+      left: max(2vw, calc(50% - 480px));
+      top: 12vh;
+      z-index: -1;
+      transition: background 0.4s ease;
+      animation: floatSquare 8s ease-in-out infinite alternate;
+    }
+
+    .bg-shape-circle {
+      width: 230px;
+      height: 230px;
+      background: var(--shape-2);
+      border-radius: 50%;
+      position: fixed;
+      right: max(2vw, calc(50% - 480px));
+      bottom: 10vh;
+      z-index: -1;
+      transition: background 0.4s ease;
+      animation: floatCircle 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatSquare {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(18px, 24px) rotate(12deg); }
+    }
+
+    @keyframes floatCircle {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-20px, -22px) scale(1.07); }
+    }
+
+    /* Shared Glass Card Style */
+    .glass-panel {
+      background: var(--glass-bg);
+      border-radius: 16px;
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+      padding: 1.5rem;
+    }
+
+    /* Top Bar: Navigation Tabs, Account Pill & Theme Switcher */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.25rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .tab-btn.active {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .right-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    /* Account Pill Button */
+    .account-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .account-pill:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .avatar-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--shape-1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      overflow: hidden;
+    }
+
+    .avatar-badge img, .large-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .theme-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .theme-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-right: 0.25rem;
+    }
+
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .theme-dot:hover {
+      transform: scale(1.18);
+    }
+
+    /* Tab Views */
+    .view-section {
+      display: none;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .view-section.active {
+      display: flex;
+    }
+
+    /* Main Hero Clock Display */
+    .hero-clock-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.25rem 1rem 2.75rem;
+      position: relative;
+    }
+
+    .date-banner {
+      font-size: 1rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      text-align: center;
+    }
+
+    .clock-digits {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    .digit-block {
+      font-size: 76px;
+      width: 112px;
+      text-align: center;
+      position: relative;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      font-weight: 600;
+    }
+
+    .digit-block::after {
+      font-size: 13px;
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    #hrs::after { content: 'HOURS'; }
+    #min::after { content: 'MINS'; }
+    #sec::after { content: 'SEC'; }
+    #ms::after { content: 'MS'; }
+
+    .colon {
+      font-size: 64px;
+      width: 32px;
+      text-align: center;
+      line-height: 1;
+      opacity: 0.85;
+      padding-bottom: 6px;
+    }
+
+    .side-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-left: 0.5rem;
+    }
+
+    .ampm-tag {
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      letter-spacing: 1px;
+    }
+
+    .ms-small {
+      font-size: 1.35rem;
+      width: 54px;
+      color: var(--accent);
+    }
+
+    .clock-actions {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    /* Action Buttons */
+    .action-btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .action-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .action-btn.primary {
+      background: var(--shape-1);
+      border-color: transparent;
+    }
+
+    .action-btn.primary:hover {
+      filter: brightness(1.12);
+    }
+
+    .action-btn.secondary {
+      background: var(--shape-2);
+      border-color: transparent;
+      color: #08001f;
+    }
+
+    /* Official Google Sign-In Container */
+    .google-gsi-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    #googleRenderedBtn {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      min-height: 44px;
+    }
+
+    .oauth-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.72rem 1rem;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #ffffff;
+      color: #1f2937;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      transition: transform 0.15s, filter 0.2s;
+    }
+
+    .oauth-btn:hover {
+      filter: brightness(0.96);
+    }
+
+    .divider-line {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 0.35rem 0;
+    }
+
+    .divider-line::before,
+    .divider-line::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .divider-line:not(:empty)::before { margin-right: 0.65em; }
+    .divider-line:not(:empty)::after { margin-left: 0.65em; }
+
+    /* World Clocks Grid */
+    .world-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .world-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .world-city {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .world-time {
+      font-size: 1.55rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .world-offset {
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+
+    /* Stopwatch & Timer Readouts */
+    .big-readout {
+      font-size: 4rem;
+      font-weight: 700;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 2px;
+      margin: 1rem 0;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .lap-list, .alarm-list, .account-list {
+      max-height: 210px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+      gap: 0.5rem;
+    }
+
+    /* Timer Inputs & Presets */
+    .timer-inputs {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .time-input-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .time-input-group label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .glass-input {
+      width: 74px;
+      padding: 0.6rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.25);
+      color: #fff;
+      font-size: 1.25rem;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .glass-text-input {
+      padding: 0.6rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.25);
+      color: #fff;
+      font-size: 0.92rem;
+      width: 100%;
+    }
+
+    /* Account Management Cards */
+    .account-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .auth-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .auth-box h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .profile-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .large-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--shape-1), var(--shape-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .profile-meta small {
+      color: var(--text-muted);
+      display: block;
+      font-size: 0.8rem;
+    }
+
+    .provider-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.22);
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
+    /* Notification Banner (Replaces alert) */
+    .toast-banner {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--shape-1);
+      color: #fff;
+      padding: 0.9rem 1.5rem;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      max-width: 92vw;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast-banner.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Mobile Scaling */
+    @media (max-width: 640px) {
+      .digit-block {
+        font-size: 46px;
+        width: 68px;
+      }
+      .colon {
+        font-size: 40px;
+        width: 18px;
+      }
+      .ms-small {
+        font-size: 1rem;
+        width: 40px;
+      }
+      .big-readout {
+        font-size: 2.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glowing Geometric Shapes -->
+  <div class="bg-shape-square"></div>
+  <div class="bg-shape-circle"></div>
+
+  <main class="dashboard-wrapper">
+    <!-- Top Navigation, Account Pill & Theme Bar -->
+    <header class="glass-panel top-bar">
+      <nav class="nav-tabs" aria-label="Time tools">
+        <button class="tab-btn active" data-tab="clockView" type="button">Clock & World</button>
+        <button class="tab-btn" data-tab="stopwatchView" type="button">Stopwatch</button>
+        <button class="tab-btn" data-tab="timerView" type="button">Timer</button>
+        <button class="tab-btn" data-tab="alarmView" type="button">Alarms</button>
+        <button class="tab-btn" data-tab="accountView" type="button">Account</button>
+      </nav>
+
+      <div class="right-controls">
+        <button class="account-pill" id="headerAccountBtn" type="button" title="Manage Account">
+          <span class="avatar-badge" id="headerAvatar">G</span>
+          <span id="headerUsername">Guest</span>
+        </button>
+
+        <div class="theme-dots">
+          <span class="theme-label">Glow</span>
+          <button class="theme-dot" title="Neon Berry" style="background: linear-gradient(135deg, #f41b75, #419aff);" onclick="setTheme('berry', true)" type="button"></button>
+          <button class="theme-dot" title="Cyber Emerald" style="background: linear-gradient(135deg, #10b981, #06b6d4);" onclick="setTheme('emerald', true)" type="button"></button>
+          <button class="theme-dot" title="Solar Sunset" style="background: linear-gradient(135deg, #f97316, #eab308);" onclick="setTheme('sunset', true)" type="button"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: MAIN GLASS CLOCK + WORLD CLOCKS -->
+    <section id="clockView" class="view-section active">
+      <div class="glass-panel hero-clock-box">
+        <div class="date-banner" id="dateBanner">Loading Date...</div>
+
+        <div class="clock-digits">
+          <span class="digit-block" id="hrs">00</span>
+          <span class="colon">:</span>
+          <span class="digit-block" id="min">00</span>
+          <span class="colon">:</span>
+          <span class="digit-block" id="sec">00</span>
+
+          <div class="side-badges">
+            <span class="ampm-tag" id="ampmTag" style="display: none;">AM</span>
+            <span class="digit-block ms-small" id="ms">00</span>
+          </div>
+        </div>
+
+        <div class="clock-actions">
+          <button class="action-btn" id="toggleFormatBtn" type="button">Format: 24-Hour</button>
+          <button class="action-btn" id="toggleMsBtn" type="button">Hide Milliseconds</button>
+          <button class="action-btn" id="copyTimeBtn" type="button">Copy Current Time</button>
+        </div>
+      </div>
+
+      <!-- World Time Zones Panel -->
+      <div class="glass-panel">
+        <div class="world-grid" id="worldGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: STOPWATCH WITH LAPS -->
+    <section id="stopwatchView" class="view-section">
+      <div class="glass-panel">
+        <div class="date-banner">Precision Stopwatch</div>
+        <div class="big-readout" id="swDisplay">00:00:00.00</div>
+        <div class="btn-row">
+          <button class="action-btn primary" id="swStartBtn" type="button">Start</button>
+          <button class="action-btn secondary" id="swLapBtn" type="button" disabled>Lap</button>
+          <button class="action-btn" id="swResetBtn" type="button">Reset</button>
+        </div>
+        <div class="lap-list" id="lapList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: COUNTDOWN TIMER -->
+    <section id="timerView" class="view-section">
+      <div class="glass-panel">
+        <div class="date-banner">Countdown Timer</div>
+        <div class="big-readout" id="timerDisplay">00:05:00</div>
+
+        <div class="timer-inputs">
+          <div class="time-input-group">
+            <label for="tHrs">HRS</label>
+            <input class="glass-input" id="tHrs" type="number" min="0" max="23" value="0">
+          </div>
+          <div class="time-input-group">
+            <label for="tMins">MINS</label>
+            <input class="glass-input" id="tMins" type="number" min="0" max="59" value="5">
+          </div>
+          <div class="time-input-group">
+            <label for="tSecs">SECS</label>
+            <input class="glass-input" id="tSecs" type="number" min="0" max="59" value="0">
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="action-btn" onclick="setTimerPreset(1)" type="button">1m</button>
+          <button class="action-btn" onclick="setTimerPreset(5)" type="button">5m</button>
+          <button class="action-btn" onclick="setTimerPreset(15)" type="button">15m</button>
+          <button class="action-btn" onclick="setTimerPreset(25)" type="button">25m Pomodoro</button>
+        </div>
+
+        <div class="btn-row">
+          <button class="action-btn primary" id="timerStartBtn" type="button">Start Timer</button>
+          <button class="action-btn" id="timerResetBtn" type="button">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ALARMS -->
+    <section id="alarmView" class="view-section">
+      <div class="glass-panel">
+        <div class="date-banner">Custom Alarms <span id="alarmOwnerTag">(Guest)</span></div>
+        <div class="btn-row" style="flex-wrap: nowrap;">
+          <input class="glass-text-input" style="max-width: 150px;" id="alarmTimeInput" type="time" required>
+          <input class="glass-text-input" id="alarmLabelInput" type="text" placeholder="Label (e.g., Stand up)" maxlength="28">
+          <button class="action-btn primary" style="white-space: nowrap;" id="addAlarmBtn" type="button">Add Alarm</button>
+        </div>
+        <div class="alarm-list" id="alarmList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: USER ACCOUNTS & PROFILES -->
+    <section id="accountView" class="view-section">
+      <div class="glass-panel">
+        <div class="date-banner">User Accounts & Saved Profiles</div>
+
+        <div class="account-grid">
+          <!-- Left Column: Current Session / Google & Local Sign In -->
+          <div class="auth-box">
+            <div id="activeProfileBox" class="profile-summary" style="display: none;">
+              <div class="profile-header">
+                <div class="large-avatar" id="profileAvatar">U</div>
+                <div class="profile-meta">
+                  <strong id="profileDisplayName">Username</strong>
+                  <small id="profileEmail"></small>
+                  <small id="profileStats">0 saved alarms • Theme: berry</small>
+                  <span class="provider-tag" id="profileProviderBadge">Local Account</span>
+                </div>
+              </div>
+              <button class="action-btn" id="logoutBtn" type="button">Log Out to Guest</button>
+            </div>
+
+            <div id="authFormsBox" style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <h3>Sign In</h3>
+
+              <!-- Official Google Identity Services Button -->
+              <div class="google-gsi-wrapper">
+                <div id="googleRenderedBtn"></div>
+                <button class="oauth-btn" id="googleFallbackBtn" type="button">
+                  <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                  </svg>
+                  <span>Sign in with Google</span>
+                </button>
+              </div>
+
+              <div class="divider-line">or local profile</div>
+
+              <form class="auth-form" id="authForm">
+                <input class="glass-text-input" id="authUsername" type="text" placeholder="Username" required maxlength="24">
+                <input class="glass-text-input" id="authPin" type="password" placeholder="4-Digit PIN (optional)" maxlength="12">
+                <div class="btn-row" style="justify-content: flex-start; margin-bottom: 0;">
+                  <button class="action-btn primary" id="loginSubmitBtn" type="submit">Sign In</button>
+                  <button class="action-btn secondary" id="registerSubmitBtn" type="button">Create Account</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right Column: Quick Switch Saved Accounts -->
+          <div class="auth-box">
+            <h3>Saved Profiles on This Device</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">
+              Your Google and local profiles automatically save their own alarms, 12/24h format, and color theme.
+            </p>
+            <div class="account-list" id="savedAccountsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification Banner -->
+  <div class="toast-banner" id="toastBanner" role="status">
+    <span id="toastText">Notification</span>
+    <button class="action-btn primary" onclick="hideToast()" type="button">Dismiss</button>
+  </div>
+
+  <script>
+    // Configured Google OAuth 2.0 Web Client ID
+    const GOOGLE_CLIENT_ID = '838493804232-hbv1if3q1346psglg5ngo8th959sfnh3.apps.googleusercontent.com';
+
+    // --- AUDIO CHIME GENERATOR (Web Audio API) ---
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.18, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.45);
+        });
+      } catch (e) {
+        // Ignore if browser blocks audio before user interaction
+      }
+    }
+
+    // --- TOAST BANNER ---
+    let toastTimeout;
+    function showToast(message, withSound = false) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = message;
+      banner.classList.add('show');
+      if (withSound) playChime();
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 6500);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBanner').classList.remove('show');
+    }
+
+    // --- THEME SWITCHER ---
+    const themes = {
+      berry: {
+        g1: '#08001f', g2: '#30197d', s1: '#f41b75', s2: '#419aff', glass: 'rgba(235, 0, 255, 0.11)'
+      },
+      emerald: {
+        g1: '#021a1a', g2: '#064e3b', s1: '#10b981', s2: '#06b6d4', glass: 'rgba(16, 185, 129, 0.11)'
+      },
+      sunset: {
+        g1: '#1f0802', g2: '#7c2d12', s1: '#f97316', s2: '#eab308', glass: 'rgba(249, 115, 22, 0.12)'
+      }
+    };
+
+    let currentTheme = 'berry';
+
+    function setTheme(name, saveToAccount = false) {
+      if (!themes[name]) name = 'berry';
+      currentTheme = name;
+      const t = themes[name];
+      const root = document.documentElement;
+      root.style.setProperty('--bg-grad-1', t.g1);
+      root.style.setProperty('--bg-grad-2', t.g2);
+      root.style.setProperty('--shape-1', t.s1);
+      root.style.setProperty('--shape-2', t.s2);
+      root.style.setProperty('--glass-bg', t.glass);
+      if (saveToAccount) {
+        saveCurrentUserData();
+        renderAccountUI();
+      }
+    }
+
+    // --- TAB NAVIGATION ---
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.view-section').forEach(v => {
+        v.classList.toggle('active', v.id === tabId);
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('headerAccountBtn').addEventListener('click', () => {
+      switchTab('accountView');
+    });
+
+    // --- MAIN DIGITAL CLOCK & WORLD CLOCKS ---
+    let use24Hour = true;
+    let showMilliseconds = true;
+
+    const hrsEl = document.getElementById('hrs');
+    const minEl = document.getElementById('min');
+    const secEl = document.getElementById('sec');
+    const msEl = document.getElementById('ms');
+    const ampmTag = document.getElementById('ampmTag');
+    const dateBanner = document.getElementById('dateBanner');
+    const worldGrid = document.getElementById('worldGrid');
+
+    const worldZones = [
+      { city: 'New York', zone: 'America/New_York' },
+      { city: 'London', zone: 'Europe/London' },
+      { city: 'Helsinki', zone: 'Europe/Helsinki' },
+      { city: 'Tokyo', zone: 'Asia/Tokyo' }
+    ];
+
+    function pad(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    let lastTriggeredMinute = '';
+
+    function updateMainClock() {
+      const now = new Date();
+      let h = now.getHours();
+      const m = now.getMinutes();
+      const s = now.getSeconds();
+      const ms = Math.floor(now.getMilliseconds() / 10);
+
+      // Check alarms at second 0
+      const currentHHMM = `${pad(h)}:${pad(m)}`;
+      if (s === 0 && lastTriggeredMinute !== currentHHMM) {
+        lastTriggeredMinute = currentHHMM;
+        checkAlarms(currentHHMM);
+      }
+
+      if (!use24Hour) {
+        ampmTag.style.display = 'inline-block';
+        ampmTag.textContent = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+      } else {
+        ampmTag.style.display = 'none';
+      }
+
+      hrsEl.textContent = pad(h);
+      minEl.textContent = pad(m);
+      secEl.textContent = pad(s);
+      if (showMilliseconds) {
+        msEl.textContent = pad(ms);
+      }
+
+      dateBanner.textContent = now.toLocaleDateString(undefined, {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+    }
+
+    function updateWorldClocks() {
+      const now = new Date();
+      worldGrid.innerHTML = worldZones.map(item => {
+        const timeStr = now.toLocaleTimeString('en-US', {
+          timeZone: item.zone,
+          hour12: !use24Hour,
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+        const dayStr = now.toLocaleDateString('en-US', {
+          timeZone: item.zone,
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric'
+        });
+        return `
+          <div class="world-card">
+            <span class="world-city">${item.city}</span>
+            <span class="world-time">${timeStr}</span>
+            <span class="world-offset">${dayStr}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('toggleFormatBtn').addEventListener('click', (e) => {
+      use24Hour = !use24Hour;
+      e.target.textContent = use24Hour ? 'Format: 24-Hour' : 'Format: 12-Hour';
+      updateMainClock();
+      updateWorldClocks();
+      saveCurrentUserData();
+    });
+
+    document.getElementById('toggleMsBtn').addEventListener('click', (e) => {
+      showMilliseconds = !showMilliseconds;
+      msEl.style.display = showMilliseconds ? 'inline-block' : 'none';
+      e.target.textContent = showMilliseconds ? 'Hide Milliseconds' : 'Show Milliseconds';
+      saveCurrentUserData();
+    });
+
+    document.getElementById('copyTimeBtn').addEventListener('click', () => {
+      const text = `${hrsEl.textContent}:${minEl.textContent}:${secEl.textContent}${!use24Hour ? ' ' + ampmTag.textContent : ''}`;
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`Copied time (${text}) to clipboard`);
+    });
+
+    // --- STOPWATCH LOGIC ---
+    let swRunning = false;
+    let swStartTime = 0;
+    let swElapsed = 0;
+    let swInterval = null;
+    let laps = [];
+
+    const swDisplay = document.getElementById('swDisplay');
+    const swStartBtn = document.getElementById('swStartBtn');
+    const swLapBtn = document.getElementById('swLapBtn');
+    const lapList = document.getElementById('lapList');
+
+    function formatStopwatch(msTotal) {
+      const totalSeconds = Math.floor(msTotal / 1000);
+      const h = Math.floor(totalSeconds / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      const s = totalSeconds % 60;
+      const cs = Math.floor((msTotal % 1000) / 10);
+      return `${pad(h)}:${pad(m)}:${pad(s)}.${pad(cs)}`;
+    }
+
+    swStartBtn.addEventListener('click', () => {
+      if (!swRunning) {
+        swRunning = true;
+        swStartTime = Date.now() - swElapsed;
+        swStartBtn.textContent = 'Pause';
+        swLapBtn.disabled = false;
+        swInterval = setInterval(() => {
+          swElapsed = Date.now() - swStartTime;
+          swDisplay.textContent = formatStopwatch(swElapsed);
+        }, 25);
+      } else {
+        swRunning = false;
+        clearInterval(swInterval);
+        swStartBtn.textContent = 'Resume';
+      }
+    });
+
+    swLapBtn.addEventListener('click', () => {
+      if (!swRunning) return;
+      laps.unshift(formatStopwatch(swElapsed));
+      lapList.innerHTML = laps.map((lap, idx) => `
+        <div class="list-item">
+          <span>Lap ${laps.length - idx}</span>
+          <strong>${lap}</strong>
+        </div>
+      `).join('');
+    });
+
+    document.getElementById('swResetBtn').addEventListener('click', () => {
+      swRunning = false;
+      clearInterval(swInterval);
+      swElapsed = 0;
+      laps = [];
+      swDisplay.textContent = '00:00:00.00';
+      swStartBtn.textContent = 'Start';
+      swLapBtn.disabled = true;
+      lapList.innerHTML = '';
+    });
+
+    // --- COUNTDOWN TIMER LOGIC ---
+    let timerSecondsLeft = 300;
+    let timerRunning = false;
+    let timerInterval = null;
+
+    const timerDisplay = document.getElementById('timerDisplay');
+    const timerStartBtn = document.getElementById('timerStartBtn');
+    const tHrs = document.getElementById('tHrs');
+    const tMins = document.getElementById('tMins');
+    const tSecs = document.getElementById('tSecs');
+
+    function renderTimerDisplay() {
+      const h = Math.floor(timerSecondsLeft / 3600);
+      const m = Math.floor((timerSecondsLeft % 3600) / 60);
+      const s = timerSecondsLeft % 60;
+      timerDisplay.textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+    }
+
+    function syncInputsToTimer() {
+      if (timerRunning) return;
+      const h = Math.max(0, parseInt(tHrs.value) || 0);
+      const m = Math.max(0, parseInt(tMins.value) || 0);
+      const s = Math.max(0, parseInt(tSecs.value) || 0);
+      timerSecondsLeft = h * 3600 + m * 60 + s;
+      renderTimerDisplay();
+    }
+
+    [tHrs, tMins, tSecs].forEach(inp => inp.addEventListener('input', syncInputsToTimer));
+
+    function setTimerPreset(minutes) {
+      timerRunning = false;
+      clearInterval(timerInterval);
+      timerStartBtn.textContent = 'Start Timer';
+      tHrs.value = 0;
+      tMins.value = minutes;
+      tSecs.value = 0;
+      timerSecondsLeft = minutes * 60;
+      renderTimerDisplay();
+    }
+
+    timerStartBtn.addEventListener('click', () => {
+      if (!timerRunning) {
+        if (timerSecondsLeft <= 0) syncInputsToTimer();
+        if (timerSecondsLeft <= 0) return;
+        timerRunning = true;
+        timerStartBtn.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          timerSecondsLeft--;
+          renderTimerDisplay();
+          if (timerSecondsLeft <= 0) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            timerStartBtn.textContent = 'Start Timer';
+            showToast('Time is up! Countdown finished.', true);
+          }
+        }, 1000);
+      } else {
+        timerRunning = false;
+        clearInterval(timerInterval);
+        timerStartBtn.textContent = 'Resume';
+      }
+    });
+
+    document.getElementById('timerResetBtn').addEventListener('click', () => {
+      timerRunning = false;
+      clearInterval(timerInterval);
+      timerStartBtn.textContent = 'Start Timer';
+      syncInputsToTimer();
+    });
+
+    // --- ALARMS LOGIC ---
+    let alarms = [];
+    const alarmList = document.getElementById('alarmList');
+
+    function renderAlarms() {
+      if (alarms.length === 0) {
+        alarmList.innerHTML = '<div class="list-item" style="justify-content:center; opacity:0.7;">No alarms set yet</div>';
+        return;
+      }
+      alarmList.innerHTML = alarms.map((al, index) => `
+        <div class="list-item">
+          <div>
+            <strong>${al.time}</strong> — <span>${escapeHtml(al.label || 'Alarm')}</span>
+          </div>
+          <button class="action-btn" onclick="deleteAlarm(${index})" type="button">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    function deleteAlarm(index) {
+      alarms.splice(index, 1);
+      renderAlarms();
+      saveCurrentUserData();
+      renderAccountUI();
+    }
+
+    function checkAlarms(currentHHMM) {
+      alarms.forEach(al => {
+        if (al.time === currentHHMM) {
+          showToast(`Alarm (${al.time}): ${al.label || 'Time reached!'}`, true);
+        }
+      });
+    }
+
+    document.getElementById('addAlarmBtn').addEventListener('click', () => {
+      const timeVal = document.getElementById('alarmTimeInput').value;
+      const labelVal = document.getElementById('alarmLabelInput').value.trim();
+      if (!timeVal) {
+        showToast('Please select a valid alarm time first.');
+        return;
+      }
+      alarms.push({ time: timeVal, label: labelVal });
+      document.getElementById('alarmLabelInput').value = '';
+      renderAlarms();
+      saveCurrentUserData();
+      renderAccountUI();
+      showToast(`Alarm set for ${timeVal}`);
+    });
+
+    // --- USER ACCOUNTS & REAL GOOGLE IDENTITY SERVICES ---
+    const STORAGE_USERS_KEY = 'glass_clock_users_v4';
+    const STORAGE_ACTIVE_KEY = 'glass_clock_active_user_v4';
+
+    let usersDB = {};
+    let currentUserId = null;
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function decodeJwtPayload(token) {
+      try {
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(atob(base64).split('').map(c =>
+          '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+        ).join(''));
+        return JSON.parse(jsonPayload);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function loadStorage() {
+      try {
+        const rawUsers = localStorage.getItem(STORAGE_USERS_KEY);
+        usersDB = rawUsers ? JSON.parse(rawUsers) : {};
+        const activeId = localStorage.getItem(STORAGE_ACTIVE_KEY);
+        if (activeId && usersDB[activeId]) {
+          applyUserProfile(activeId, false);
+        } else {
+          renderAccountUI();
+        }
+      } catch (e) {
+        usersDB = {};
+        renderAccountUI();
+      }
+    }
+
+    function persistDB() {
+      try {
+        localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(usersDB));
+        if (currentUserId) {
+          localStorage.setItem(STORAGE_ACTIVE_KEY, currentUserId);
+        } else {
+          localStorage.removeItem(STORAGE_ACTIVE_KEY);
+        }
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function saveCurrentUserData() {
+      if (!currentUserId || !usersDB[currentUserId]) return;
+      usersDB[currentUserId].alarms = [...alarms];
+      usersDB[currentUserId].theme = currentTheme;
+      usersDB[currentUserId].use24Hour = use24Hour;
+      usersDB[currentUserId].showMilliseconds = showMilliseconds;
+      persistDB();
+    }
+
+    function applyUserProfile(userId, announce = true) {
+      const profile = usersDB[userId];
+      if (!profile) return;
+      currentUserId = userId;
+      alarms = Array.isArray(profile.alarms) ? [...profile.alarms] : [];
+      use24Hour = profile.use24Hour !== undefined ? profile.use24Hour : true;
+      showMilliseconds = profile.showMilliseconds !== undefined ? profile.showMilliseconds : true;
+
+      document.getElementById('toggleFormatBtn').textContent = use24Hour ? 'Format: 24-Hour' : 'Format: 12-Hour';
+      msEl.style.display = showMilliseconds ? 'inline-block' : 'none';
+      document.getElementById('toggleMsBtn').textContent = showMilliseconds ? 'Hide Milliseconds' : 'Show Milliseconds';
+
+      setTheme(profile.theme || 'berry', false);
+      renderAlarms();
+      updateMainClock();
+      updateWorldClocks();
+      persistDB();
+      renderAccountUI();
+      if (announce) showToast(`Signed in as ${profile.displayName}`);
+    }
+
+    function logoutToGuest() {
+      if (window.google && google.accounts && google.accounts.id) {
+        try { google.accounts.id.disableAutoSelect(); } catch (e) {}
+      }
+      currentUserId = null;
+      alarms = [];
+      use24Hour = true;
+      showMilliseconds = true;
+      document.getElementById('toggleFormatBtn').textContent = 'Format: 24-Hour';
+      msEl.style.display = 'inline-block';
+      document.getElementById('toggleMsBtn').textContent = 'Hide Milliseconds';
+      setTheme('berry', false);
+      renderAlarms();
+      updateMainClock();
+      updateWorldClocks();
+      persistDB();
+      renderAccountUI();
+      showToast('Switched to Guest mode');
+    }
+
+    function deleteAccount(userId) {
+      const name = usersDB[userId]?.displayName || userId;
+      delete usersDB[userId];
+      if (currentUserId === userId) {
+        logoutToGuest();
+      } else {
+        persistDB();
+        renderAccountUI();
+      }
+      showToast(`Deleted profile "${name}"`);
+    }
+
+    function renderAvatarContent(el, profile, fallbackLetter) {
+      if (profile && profile.picture) {
+        el.innerHTML = `<img src="${escapeHtml(profile.picture)}" alt="Profile avatar" referrerpolicy="no-referrer">`;
+      } else {
+        el.textContent = fallbackLetter;
+      }
+    }
+
+    function renderAccountUI() {
+      const headerAvatar = document.getElementById('headerAvatar');
+      const headerUsername = document.getElementById('headerUsername');
+      const alarmOwnerTag = document.getElementById('alarmOwnerTag');
+      const activeProfileBox = document.getElementById('activeProfileBox');
+      const authFormsBox = document.getElementById('authFormsBox');
+      const savedAccountsList = document.getElementById('savedAccountsList');
+
+      if (currentUserId && usersDB[currentUserId]) {
+        const p = usersDB[currentUserId];
+        const initial = (p.displayName || 'U').charAt(0).toUpperCase();
+        renderAvatarContent(headerAvatar, p, initial);
+        headerUsername.textContent = p.displayName;
+        alarmOwnerTag.textContent = `(${p.displayName})`;
+
+        activeProfileBox.style.display = 'flex';
+        authFormsBox.style.display = 'none';
+        renderAvatarContent(document.getElementById('profileAvatar'), p, initial);
+        document.getElementById('profileDisplayName').textContent = p.displayName;
+        document.getElementById('profileEmail').textContent = p.email || '';
+        document.getElementById('profileProviderBadge').textContent = p.provider || 'Local Account';
+        document.getElementById('profileStats').textContent =
+          `${alarms.length} saved alarm${alarms.length === 1 ? '' : 's'} • Theme: ${currentTheme}`;
+      } else {
+        headerAvatar.textContent = 'G';
+        headerUsername.textContent = 'Guest';
+        alarmOwnerTag.textContent = '(Guest)';
+        activeProfileBox.style.display = 'none';
+        authFormsBox.style.display = 'flex';
+      }
+
+      const ids = Object.keys(usersDB);
+      if (ids.length === 0) {
+        savedAccountsList.innerHTML = '<div class="list-item" style="justify-content:center; opacity:0.7;">No saved accounts yet</div>';
+      } else {
+        savedAccountsList.innerHTML = ids.map(id => {
+          const p = usersDB[id];
+          const isCurrent = id === currentUserId;
+          const hasPin = Boolean(p.pin);
+          const badge = p.provider || 'Local';
+          return `
+            <div class="list-item">
+              <div>
+                <strong>${escapeHtml(p.displayName)}</strong>
+                <small style="color: var(--text-muted); margin-left: 0.35rem;">
+                  • ${escapeHtml(badge)} ${isCurrent ? '(Active)' : hasPin ? '• PIN' : ''}
+                </small>
+              </div>
+              <div style="display:flex; gap:0.4rem;">
+                ${!isCurrent ? `<button class="action-btn secondary" onclick="quickSwitchUser('${escapeHtml(id)}')" type="button">Switch</button>` : ''}
+                <button class="action-btn" onclick="deleteAccount('${escapeHtml(id)}')" type="button">Remove</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function quickSwitchUser(userId) {
+      const profile = usersDB[userId];
+      if (!profile) return;
+      if (profile.pin) {
+        document.getElementById('authUsername').value = profile.displayName;
+        document.getElementById('authPin').value = '';
+        document.getElementById('authPin').focus();
+        if (currentUserId) logoutToGuest();
+        showToast(`Enter PIN for ${profile.displayName} to sign in.`);
+      } else {
+        applyUserProfile(userId, true);
+      }
+    }
+
+    // --- GOOGLE IDENTITY SERVICES CALLBACK & INITIALIZATION ---
+    function handleGoogleCredentialResponse(response) {
+      const payload = decodeJwtPayload(response.credential);
+      if (!payload || !payload.sub) {
+        showToast('Could not verify Google sign-in token.');
+        return;
+      }
+
+      const googleId = `google_${payload.sub}`;
+      if (!usersDB[googleId]) {
+        usersDB[googleId] = {
+          displayName: payload.name || payload.email || 'Google User',
+          email: payload.email || '',
+          picture: payload.picture || '',
+          provider: 'Google Account',
+          pin: '',
+          alarms: [...alarms],
+          theme: currentTheme,
+          use24Hour: use24Hour,
+          showMilliseconds: showMilliseconds
+        };
+      } else {
+        usersDB[googleId].displayName = payload.name || usersDB[googleId].displayName;
+        usersDB[googleId].email = payload.email || usersDB[googleId].email;
+        usersDB[googleId].picture = payload.picture || usersDB[googleId].picture;
+      }
+
+      applyUserProfile(googleId, true);
+    }
+
+    function initGoogleSignIn() {
+      const renderedContainer = document.getElementById('googleRenderedBtn');
+      const fallbackBtn = document.getElementById('googleFallbackBtn');
+
+      if (window.google && google.accounts && google.accounts.id) {
+        try {
+          google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: handleGoogleCredentialResponse,
+            auto_select: false
+          });
+
+          google.accounts.id.renderButton(renderedContainer, {
+            type: 'standard',
+            theme: 'outline',
+            size: 'large',
+            text: 'signin_with',
+            shape: 'rectangular',
+            width: 280
+          });
+          fallbackBtn.style.display = 'none';
+        } catch (err) {
+          fallbackBtn.style.display = 'flex';
+        }
+      } else {
+        fallbackBtn.style.display = 'flex';
+      }
+    }
+
+    function loadGoogleSdk() {
+      if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') {
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      script.onload = initGoogleSignIn;
+      document.head.appendChild(script);
+    }
+
+    document.getElementById('googleFallbackBtn').addEventListener('click', () => {
+      if (window.google && google.accounts && google.accounts.id) {
+        initGoogleSignIn();
+        google.accounts.id.prompt();
+      } else {
+        showToast('Open this page on your live Netlify HTTPS link to launch the real Google Sign-In popup.');
+      }
+    });
+
+    // Create Local Account Handler
+    document.getElementById('registerSubmitBtn').addEventListener('click', () => {
+      const username = document.getElementById('authUsername').value.trim();
+      const pin = document.getElementById('authPin').value.trim();
+
+      if (!username) {
+        showToast('Please enter a username.');
+        return;
+      }
+
+      const localId = `local_${username.toLowerCase()}`;
+      if (usersDB[localId]) {
+        showToast('That username already exists. Click "Sign In" instead.');
+        return;
+      }
+
+      usersDB[localId] = {
+        displayName: username,
+        email: '',
+        picture: '',
+        provider: 'Local Account',
+        pin: pin,
+        alarms: [...alarms],
+        theme: currentTheme,
+        use24Hour: use24Hour,
+        showMilliseconds: showMilliseconds
+      };
+
+      document.getElementById('authUsername').value = '';
+      document.getElementById('authPin').value = '';
+      applyUserProfile(localId, false);
+      showToast(`Local account "${username}" created!`);
+    });
+
+    // Local Sign In Handler
+    document.getElementById('authForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('authUsername').value.trim();
+      const pin = document.getElementById('authPin').value.trim();
+      const localId = `local_${username.toLowerCase()}`;
+
+      if (!usersDB[localId]) {
+        showToast('Local account not found. Click "Create Account" first.');
+        return;
+      }
+      if (usersDB[localId].pin && usersDB[localId].pin !== pin) {
+        showToast('Incorrect PIN for this account.');
+        return;
+      }
+
+      document.getElementById('authUsername').value = '';
+      document.getElementById('authPin').value = '';
+      applyUserProfile(localId, true);
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', logoutToGuest);
+
+    // Initialize App
+    loadStorage();
+    renderAlarms();
+    loadGoogleSdk();
+    setInterval(updateMainClock, 45);
+    setInterval(updateWorldClocks, 1000);
+    updateMainClock();
+    updateWorldClocks();
+  </script>
+</body>
+</html>
+
+
